@@ -25,4 +25,5 @@ export const useDepartmentStore = defineStore('department', {
       return this.departments.filter(d => d.locationId === locationId)
     },
   },
+  persist: true,
 })

@@ -22,4 +22,5 @@ export const useEmployeeStore = defineStore('employee', {
       }
     },
   },
+  persist: true,
 })

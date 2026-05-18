@@ -36,4 +36,5 @@ export const useAvailabilityStore = defineStore('availability', {
       })
     },
   },
+  persist: true,
 })

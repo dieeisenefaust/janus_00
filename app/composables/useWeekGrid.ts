@@ -10,14 +10,16 @@ export interface GridCell {
 }
 
 export function useWeekGrid(
-  weekStart: Ref<string>,
+  weekStart: Ref<string | undefined>,
   needs: Ref<Need[]>,
   shifts: Ref<Shift[]>,
   availabilities: Ref<Availability[]>,
   jobs: Ref<Job[]>
 ) {
   const weekDays = computed(() => {
-    const start = new Date(weekStart.value)
+    const startStr = weekStart.value
+    if (!startStr) return []
+    const start = new Date(startStr)
     const days = []
     for (let i = 0; i < 7; i++) {
       const day = new Date(start)

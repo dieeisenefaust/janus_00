@@ -14,7 +14,9 @@ const shiftStore = useShiftStore()
 const jobStore = useJobStore()
 
 const weekLabel = computed(() => {
-  const start = new Date(ui.selectedWeekStart)
+  const startStr = ui.selectedWeekStart
+  if (!startStr) return ''
+  const start = new Date(startStr)
   const end = new Date(start)
   end.setDate(end.getDate() + 6)
   return `${formatDate(start)} — ${formatDate(end)}`

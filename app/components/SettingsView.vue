@@ -5,7 +5,7 @@
       <div class="space-y-2">
         <div v-for="loc in deptStore.locations" :key="loc.id" class="flex items-center justify-between rounded border p-3">
           <span>{{ loc.name }}</span>
-          <UButton size="sm" color="red" label="Delete" @click="deptStore.removeLocation(loc.id)" />
+          <UButton size="sm" color="error" label="Delete" @click="deptStore.removeLocation(loc.id)" />
         </div>
       </div>
       <form @submit.prevent="addLocation" class="mt-2 flex gap-2">
@@ -19,7 +19,7 @@
       <div class="space-y-2">
         <div v-for="dept in deptStore.departments" :key="dept.id" class="flex items-center justify-between rounded border p-3">
           <span>{{ dept.name }}</span>
-          <UButton size="sm" color="red" label="Delete" @click="deptStore.removeDepartment(dept.id)" />
+          <UButton size="sm" color="error" label="Delete" @click="deptStore.removeDepartment(dept.id)" />
         </div>
       </div>
       <form @submit.prevent="addDepartment" class="mt-2 flex gap-2">
@@ -34,7 +34,7 @@
       <div class="space-y-2">
         <div v-for="job in jobStore.jobs" :key="job.id" class="flex items-center justify-between rounded border p-3">
           <span>{{ job.title }} ({{ getDepartmentName(job.departmentId) }})</span>
-          <UButton size="sm" color="red" label="Delete" @click="jobStore.removeJob(job.id)" />
+          <UButton size="sm" color="error" label="Delete" @click="jobStore.removeJob(job.id)" />
         </div>
       </div>
       <form @submit.prevent="addJob" class="mt-2 flex gap-2">
@@ -49,7 +49,7 @@
       <div class="space-y-2">
         <div v-for="emp in employeeStore.employees" :key="emp.id" class="flex items-center justify-between rounded border p-3">
           <span>{{ emp.name }} ({{ emp.email }})</span>
-          <UButton size="sm" color="red" label="Delete" @click="employeeStore.removeEmployee(emp.id)" />
+          <UButton size="sm" color="error" label="Delete" @click="employeeStore.removeEmployee(emp.id)" />
         </div>
       </div>
       <form @submit.prevent="addEmployee" class="mt-2 flex gap-2">
@@ -65,7 +65,7 @@
       <div class="space-y-2">
         <div v-for="period in periodStore.periods" :key="period.id" class="flex items-center justify-between rounded border p-3">
           <span>{{ getDepartmentName(period.departmentId) }}: {{ period.duration }} {{ period.unit }} from {{ period.anchorDate }}</span>
-          <UButton size="sm" color="red" label="Delete" @click="periodStore.removePeriod(period.id)" />
+          <UButton size="sm" color="error" label="Delete" @click="periodStore.removePeriod(period.id)" />
         </div>
       </div>
       <form @submit.prevent="addPeriod" class="mt-2 flex gap-2">

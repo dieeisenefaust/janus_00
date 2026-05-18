@@ -23,7 +23,7 @@ const departmentOptions = computed(() => {
 })
 
 const selected = computed({
-  get: () => ui.selectedDepartmentId,
-  set: (val: string | null) => ui.setSelectedDepartment(val),
+  get: () => ui.selectedDepartmentId ?? undefined,
+  set: (val: string | undefined) => ui.setSelectedDepartment(val ?? null),
 })
 </script>

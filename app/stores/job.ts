@@ -21,4 +21,5 @@ export const useJobStore = defineStore('job', {
       return this.jobs.filter(j => j.departmentId === departmentId)
     },
   },
+  persist: true,
 })

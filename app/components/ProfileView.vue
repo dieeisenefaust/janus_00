@@ -9,7 +9,7 @@
       <ul v-else class="mt-3 space-y-1">
         <li v-for="avail in myAvailabilities" :key="avail.id" class="flex items-center justify-between rounded border p-2">
           <span>{{ formatAvailability(avail) }}</span>
-          <UButton size="xs" color="red" label="Remove" @click="availStore.removeAvailability(avail.id)" />
+          <UButton size="xs" color="error" label="Remove" @click="availStore.removeAvailability(avail.id)" />
         </li>
       </ul>
     </section>

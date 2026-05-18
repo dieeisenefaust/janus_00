@@ -30,4 +30,5 @@ export const useSchedulePeriodStore = defineStore('schedulePeriod', {
       return this.periods.find(p => p.departmentId === departmentId)
     },
   },
+  persist: true,
 })

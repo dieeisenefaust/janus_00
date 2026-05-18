@@ -33,4 +33,5 @@ export const useNeedStore = defineStore('need', {
       })
     },
   },
+  persist: true,
 })

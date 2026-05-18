@@ -33,4 +33,5 @@ export const useAssignmentStore = defineStore('assignment', {
       return assignment.primaryJobId === jobId || assignment.qualifiedJobIds.includes(jobId)
     },
   },
+  persist: true,
 })

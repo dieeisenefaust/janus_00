@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { computed, toRef } from 'vue'
 import { useWeekGrid } from '~/composables/useWeekGrid'
 import { useNeedStore } from '~/stores/need'
 import { useShiftStore } from '~/stores/shift'
@@ -40,7 +41,7 @@ const jobs = computed(() => {
   return jobStore.getJobsByDepartment(ui.selectedDepartmentId)
 })
 
-const { weekDays, hours, grid } = useWeekGrid(weekStart, needs, shifts, availabilities, jobs)
+const { weekDays, hours, grid } = useWeekGrid(toRef(ui, 'selectedWeekStart'), needs, shifts, availabilities, jobs)
 
 function getDayCells(hour: number) {
   return grid.value.map(dayCells => dayCells.find(c => c.hour === hour)).filter(Boolean)
@@ -76,12 +77,14 @@ function getEmployeeName(employeeId: string): string {
             {{ formatHour(hour) }}
           </td>
           <td v-for="(cell, idx) in getDayCells(hour)" :key="idx" class="border p-1 min-h-[60px] align-top">
-            <div v-for="shift in cell.shifts" :key="shift.id" class="mb-1 rounded bg-blue-100 p-1 text-xs">
-              {{ getEmployeeName(shift.employeeId) }}
-            </div>
-            <div v-for="need in cell.needs" :key="need.id" class="mb-1 rounded bg-amber-100 p-1 text-xs">
-              Need: {{ need.count }}
-            </div>
+            <template v-if="cell">
+              <div v-for="shift in cell.shifts" :key="shift.id" class="mb-1 rounded bg-blue-100 p-1 text-xs">
+                {{ getEmployeeName(shift.employeeId) }}
+              </div>
+              <div v-for="need in cell.needs" :key="need.id" class="mb-1 rounded bg-amber-100 p-1 text-xs">
+                Need: {{ need.count }}
+              </div>
+            </template>
           </td>
         </tr>
       </tbody>

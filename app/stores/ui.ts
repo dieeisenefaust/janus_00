@@ -18,7 +18,7 @@ export const useUIStore = defineStore('ui', {
       this.selectedWeekStart = date
     },
     navigateWeek(direction: -1 | 1) {
-      const current = new Date(this.selectedWeekStart)
+      const current = new Date(this.selectedWeekStart as string)
       current.setDate(current.getDate() + direction * 7)
       this.selectedWeekStart = current.toISOString().split('T')[0]
     },
@@ -45,4 +45,5 @@ export const useUIStore = defineStore('ui', {
       this.showAvailabilityForm = false
     },
   },
+  persist: true,
 })

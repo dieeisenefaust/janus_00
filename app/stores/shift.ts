@@ -44,4 +44,5 @@ export const useShiftStore = defineStore('shift', {
       })
     },
   },
+  persist: true,
 })
